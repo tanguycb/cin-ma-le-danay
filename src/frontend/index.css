@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== FONT DECLARATIONS ===== */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== DESIGN TOKENS: Alpine Cinema ===== */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* === CORE PALETTE === */
+    /* Deep navy base */
+    --background: 0.12 0.025 255;
+    --foreground: 0.96 0.008 250;
+
+    /* Card surfaces */
+    --card: 0.16 0.03 255;
+    --card-foreground: 0.96 0.008 250;
+
+    /* Popover */
+    --popover: 0.14 0.028 255;
+    --popover-foreground: 0.96 0.008 250;
+
+    /* Primary: warm gold/amber CTA */
+    --primary: 0.78 0.16 75;
+    --primary-foreground: 0.10 0.02 255;
+
+    /* Secondary: icy blue-silver */
+    --secondary: 0.22 0.04 240;
+    --secondary-foreground: 0.92 0.01 240;
+
+    /* Muted */
+    --muted: 0.18 0.03 250;
+    --muted-foreground: 0.65 0.015 250;
+
+    /* Accent: snow white with a blue tint */
+    --accent: 0.28 0.05 240;
+    --accent-foreground: 0.96 0.008 250;
+
+    /* Destructive */
+    --destructive: 0.60 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    /* Borders & inputs */
+    --border: 0.28 0.04 250;
+    --input: 0.22 0.04 250;
+    --ring: 0.78 0.16 75;
+
+    /* Charts */
+    --chart-1: 0.78 0.16 75;
+    --chart-2: 0.62 0.14 240;
+    --chart-3: 0.55 0.13 165;
+    --chart-4: 0.70 0.18 45;
+    --chart-5: 0.65 0.20 280;
+
+    /* Sidebar */
+    --sidebar: 0.14 0.028 255;
+    --sidebar-foreground: 0.96 0.008 250;
+    --sidebar-primary: 0.78 0.16 75;
+    --sidebar-primary-foreground: 0.10 0.02 255;
+    --sidebar-accent: 0.22 0.04 240;
+    --sidebar-accent-foreground: 0.92 0.01 240;
+    --sidebar-border: 0.28 0.04 250;
+    --sidebar-ring: 0.78 0.16 75;
+
+    /* === CINEMA CUSTOM TOKENS === */
+    --gold: 0.78 0.16 75;
+    --gold-light: 0.88 0.12 75;
+    --navy-deep: 0.08 0.022 258;
+    --navy-mid: 0.14 0.028 255;
+    --snow: 0.96 0.008 240;
+    --ice: 0.88 0.025 240;
+    --mountain: 0.30 0.04 250;
+    --seat-available: 0.55 0.15 155;
+    --seat-occupied: 0.55 0.20 25;
+    --seat-selected: 0.55 0.18 240;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Playfair Display", ui-serif, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+@layer utilities {
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .bg-gold-light {
+    background-color: oklch(var(--gold-light));
+  }
+  .text-snow {
+    color: oklch(var(--snow));
+  }
+  .bg-navy-deep {
+    background-color: oklch(var(--navy-deep));
+  }
+  .bg-navy-mid {
+    background-color: oklch(var(--navy-mid));
+  }
+  .text-ice {
+    color: oklch(var(--ice));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+
+  /* Mountain silhouette */
+  .mountain-silhouette {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%230d1a3a' d='M0,320 L0,200 L120,140 L200,180 L280,100 L380,160 L480,60 L560,120 L640,40 L720,90 L800,20 L900,80 L980,30 L1060,100 L1140,50 L1220,110 L1300,70 L1380,130 L1440,90 L1440,320 Z'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: oklch(0.16 0.03 255 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.35 0.06 240 / 0.4);
+  }
+
+  /* Gradient mesh background */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, oklch(0.25 0.06 240 / 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, oklch(0.20 0.05 270 / 0.3) 0%, transparent 60%),
+      oklch(var(--navy-deep));
+  }
+
+  /* Grain overlay */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: overlay;
+  }
+
+  /* Seat colors */
+  .seat-available {
+    background-color: oklch(var(--seat-available));
+  }
+  .seat-occupied {
+    background-color: oklch(var(--seat-occupied));
+  }
+  .seat-selected {
+    background-color: oklch(var(--seat-selected));
+  }
+
+  /* Scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes snowfall {
+  0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+  100% { opacity: 1; transform: translateY(0px) rotate(360deg); }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.18 0.03 250) 0%,
+    oklch(0.25 0.04 250) 50%,
+    oklch(0.18 0.03 250) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible ring using gold */
+:focus-visible {
+  outline: 2px solid oklch(var(--gold));
+  outline-offset: 2px;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  /* Hide everything except the ticket */
+  body > * {
+    display: none !important;
+  }
+  /* Target the ticket inside the dialog */
+  #walkin-print-ticket {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+  }
+  /* Force light colors for print */
+  #walkin-print-ticket * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
